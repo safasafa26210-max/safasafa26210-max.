@@ -1,0 +1,341 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smoothies Nummy</title>
+
+<style>
+*{box-sizing:border-box; scroll-behavior:smooth;}
+body{margin:0;font-family:Arial;}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:linear-gradient(90deg,#e5607f,#f96e9c);
+  color:rgb(243, 160, 160);
+}
+nav ul{
+  display:flex;
+  gap:20px;
+  list-style:none;
+}
+nav a{
+  color:rgb(249, 181, 181);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.logo img{
+  width: 115px;
+  
+}
+nav a:hover{opacity:0.7}
+
+
+
+/* HERO */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:50px;
+  background:#f9a1be;
+}
+.hero img{
+  width:300px;
+  border-radius:20px;
+}
+
+/* PRODUK */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.card{
+  background:rgb(245, 175, 175);
+  border-radius:15px;
+  padding:10px;
+  text-align:center;
+  box-shadow:0 4px 10px #e4507a;
+  cursor:pointer;
+}
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+
+.viewer{
+  background:#ffe4ec;
+  color:#ff4d88;
+  padding:5px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.rating{
+  color:gold;
+  font-size:14px;
+  font-weight:bold;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.5);
+}
+.popup-content{
+  background:rgb(252, 216, 216);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+/* BUTTON */
+.btn{padding:8px 12px;border:none;border-radius:10px;cursor:pointer;}
+.pink{background:#ff4d88;color:white;}
+.green{background:green;color:white;}
+
+/* TESTIMONI */
+.testimoni{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:20px;
+}
+.bubble{
+  padding:10px;
+  border-radius:15px;
+  max-width:60%;
+}
+.left {background:#ff4d88;color:bisque; align-self: flex-start;}
+
+
+/* KERANJANG */
+#cart{
+  padding:20px;
+  background:#ffe4ec;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo img"> 
+    <img src="c:\Users\Safa Azzahra\Downloads\download.png">
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#cart">Keranjang</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <h1>Kami akan membuat smoothies yang anda suka 💖</h1>
+    <p>Segar, sehat, dan enak!</p>
+  </div>
+  <img src="c:\Users\Safa Azzahra\Downloads\Fresh smoothy drink with igredients by Neirfy on @creativemarket.jpg">
+</section>
+
+<!-- PRODUK -->
+<section id="menu">
+<div class="container">
+
+<!-- 20 PRODUK -->
+<div class="card" onclick="buka('Strawberry')"><img src="c:\Users\Safa Azzahra\Downloads\Strawberry.jpg"><h3>Strawberry</h3></div>
+<div class="card" onclick="buka('Mangga')"><img src="c:\Users\Safa Azzahra\Downloads\mango.jpg"><h3>Mangga</h3></div>
+<div class="card" onclick="buka('Alpukat')"><img src="c:\Users\Safa Azzahra\Downloads\Avocado smoothie.jpg"><h3>Alpukat</h3></div>
+<div class="card" onclick="buka('Pisang')"><img src="c:\Users\Safa Azzahra\Downloads\Banana smoothie.jpg"><h3>Pisang</h3></div>
+<div class="card" onclick="buka('Blueberry')"><img src="c:\Users\Safa Azzahra\Downloads\Blueberry Almond Protein Smoothie.jpg"><h3>Blueberry</h3></div>
+<div class="card" onclick="buka('Semangka')"><img src="c:\Users\Safa Azzahra\Downloads\watermelon smoothie.jpg"><h3>Semangka</h3></div>
+<div class="card" onclick="buka('Melon')"><img src="c:\Users\Safa Azzahra\Downloads\Summer Melon Smoothie.jpg"><h3>Melon</h3></div>
+<div class="card" onclick="buka('Nanas')"><img src="c:\Users\Safa Azzahra\Downloads\nanas.jpg"><h3>Nanas</h3></div>
+<div class="card" onclick="buka('Jeruk')"><img src="c:\Users\Safa Azzahra\Downloads\Recipes Everyone Will Love.jpg"><h3>Jeruk</h3></div>
+<div class="card" onclick="buka('Kiwi')"><img src="c:\Users\Safa Azzahra\Downloads\kiwi.jpg"><h3>Kiwi</h3></div>
+<div class="card" onclick="buka('Anggur')"><img src="c:\Users\Safa Azzahra\Downloads\grape smoothie.jpg"><h3>Anggur</h3></div>
+<div class="card" onclick="buka('Durian')"><img src="c:\Users\Safa Azzahra\Downloads\Golden Durian Frosty.jpg"><h3>Durian</h3></div>
+<div class="card" onclick="buka('Pepaya')"><img src="c:\Users\Safa Azzahra\Downloads\Batido de papaya con plátano.jpg"><h3>Pepaya</h3></div>
+<div class="card" onclick="buka('Jambu')"><img src="c:\Users\Safa Azzahra\Downloads\Guava Juice.jpg"><h3>Jambu</h3></div>
+<div class="card" onclick="buka('Sirsak')"><img src="c:\Users\Safa Azzahra\Downloads\sirsak.jpg"><h3>Sirsak</h3></div>
+<div class="card" onclick="buka('Buah Naga')"><img src="c:\Users\Safa Azzahra\Downloads\How To Make Dragon Fruit Smoothie At Home_.jpg"><h3>Buah Naga</h3></div>
+<div class="card" onclick="buka('Apel')"><img src="c:\Users\Safa Azzahra\Downloads\Apple Smoothie.jpg"><h3>Apel</h3></div>
+<div class="card" onclick="buka('Leci')"><img src="c:\Users\Safa Azzahra\Downloads\Lichee Blast.jpg"><h3>Leci</h3></div>
+<div class="card" onclick="buka('Markisa')"><img src="c:\Users\Safa Azzahra\Downloads\Passion Fruit and Mango Smoothie - Healthy Thai Recipes.jpg"><h3>Markisa</h3></div>
+<div class="card" onclick="buka('Mix Fruit')"><img src="c:\Users\Safa Azzahra\Downloads\b7c9f25f0c6394d2955fd0d4c0ce4530.jpg"><h3>Mix Fruit</h3></div>
+
+</div>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3 id="nama"></h3>
+    <p>Harga: Rp15.000</p>
+    <p>Total: <span id="total">Rp0</span></p>
+
+    <button class="btn pink" onclick="kurang()">-</button>
+    <span id="qty">0</span>
+    <button class="btn pink" onclick="tambah()">+</button>
+
+    <br><br>
+    <button class="btn green" onclick="addToCart()">Tambah ke Keranjang</button>
+    <button class="btn green" onclick="pesan()">Pesan WA</button>
+    <br><br>
+    <button onclick="tutup()">Tutup</button>
+  </div>
+</div>
+
+<!-- KERANJANG -->
+<section id="cart">
+  <h2>Keranjang 🛒</h2>
+  <ul id="list"></ul>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testimoni">
+  <div class="bubble left">⭐ Seger banget!</div>
+  <div class="bubble left">😍 Enak parah!</div>
+  <div class="bubble left">🥭 Mangga favorit!</div>
+</section>
+
+
+
+<!-- KONTAK -->
+<section id="kontak" style="text-align:center;padding:20px;">
+  <h2>Kontak</h2>
+  <p>Klik untuk chat WhatsApp</p>
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+       width="40" onclick="wa()">
+<p>📍 Alamat JL. Rejoagung Dusun Semboro pasar RT 002 RW 016</p>
+</section>
+
+<script>
+let jumlah=0, produk="", harga=15000;
+let cart=[];
+
+
+function buka(nama){
+  produk=nama;
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("nama").innerText=nama;
+  jumlah=0;
+  document.getElementById("qty").innerText=0;
+  updateTotal();
+}
+
+function tambah(){ if(jumlah<50){ jumlah++; update(); } }
+function kurang(){ if(jumlah>0){ jumlah--; update(); } }
+
+function update(){
+  document.getElementById("qty").innerText=jumlah;
+  document.getElementById("total").innerText="Rp"+(jumlah*harga);
+}
+
+function tutup(){
+  document.getElementById("popup").style.display="none";
+}
+
+function addToCart(){
+  if(jumlah==0) return alert("Pilih jumlah dulu");
+  cart.push(`${produk} x${jumlah}`);
+  tampilCart();
+}
+
+function tampilCart(){
+  let list=document.getElementById("list");
+  list.innerHTML="";
+  cart.forEach(item=>{
+    let li=document.createElement("li");
+    li.innerText=item;
+    list.appendChild(li);
+  });
+  
+}
+
+function pesan(){
+  let nomor="6282257098194";
+  let text=`Halo saya mau pesan smoothie varian ${produk} ${jumlah}`;
+  window.open(`https://wa.me/${nomor}?text=`+encodeURIComponent(text));
+}
+
+function wa(){
+  window.open("https://wa.me/6282257098194");
+}
+
+function tampilCart(){
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  cart.forEach((item, index)=>{
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${item}
+      <button onclick="hapusItem(${index})">❌</button>
+    `;
+    list.appendChild(li);
+  });
+}
+function hapusItem(index){
+  cart.splice(index, 1);
+  tampilCart();
+}
+function kosongkan(){
+  cart = [];
+  tampilCart();
+}
+function pesanItem(item){
+  let nomor = "6282257098194"; // GANTI NOMOR LO
+  let text = `Halo, saya mau pesan ${item}`;
+  
+  window.open(`https://wa.me/${nomor}?text=` + encodeURIComponent(text));
+}
+
+function tampilCart(){
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  cart.forEach((item, index)=>{
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${item}
+      <button onclick="hapusItem(${index})">❌</button>
+      <button onclick="pesanItem('${item}')">📩</button>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function pesanItem(item){
+  let nomor = "6282257098194"; // GANTI NOMOR LO
+  let text = `Halo, saya mau pesan ${item}`;
+  
+  window.open(`https://wa.me/${nomor}?text=` + encodeURIComponent(text));
+}
+
+
+</script>
+
+</body>
+</html>
